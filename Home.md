@@ -44,5 +44,5 @@ void EventCallback(void)
 
 
 
-This is an example of pressing the button n amount of times and waiting for the timeout. Then the FW will print the amount of event/interrupts it counted.  
+This is an example of pressing the button n amount of times and waiting for the timeout. The FW will print the amount of event/interrupts it counted.  
 <img width="453" height="148" alt="Image" src="https://github.com/user-attachments/assets/b66d43ce-3102-4b3d-92c4-be783e956ef2" /> 
