@@ -23,7 +23,7 @@ void ButtonDebounced(void)
 }
 ```
 
-In EventCallback, we just retrieve the event count and print it to the console.
+In EventCallback, we just retrieve the event count and print it to the console. We then rearm the event count by calling `TimerCallbackStartEventCounter`
 ```
 void EventCallback(void)
 {
