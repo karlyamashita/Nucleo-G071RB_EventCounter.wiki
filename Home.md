@@ -8,12 +8,36 @@ For this project we will use an NUCLEO-G071RB and count the button presses. Afte
 
 Also, part of the code has a button debounce routine. It will make sure the button has been pressed for at lease 10ms before it increments the event count.
 
+### Register `EventCallback`
 Here we register EventCallback. We then call TimerCallbackStartEventCounter which will arm the TimerCallback.
 ```
  TimerCallbackRegisterOnly(&timerCallback, EventCallback);
-    TimerCallbackStartEventCounter(&timerCallback, EventCallback, 1500);
+ TimerCallbackStartEventCounter(&timerCallback, EventCallback, 1500);
 ```
 
+### Debounce Blue Button
+We start a timercallback to debounce the push button
+```
+void GPIO_IRQ_Handler(uint16_t GPIO_Pin)
+{
+	GPIO_PinState pinState;
+
+	if(GPIO_Pin == Button_Pin)
+	{
+		pinState = HAL_GPIO_ReadPin(Button_GPIO_Port, Button_Pin);
+		if(!pinState) // pressed
+		{
+			TimerCallbackTimerStart(&timerCallback, ButtonDebounced, 10, TIMER_NO_REPEAT);
+		}
+		else // released
+		{
+			TimerCallbackDisable(&timerCallback, ButtonDebounced);
+			LED_On(GPIO_PIN_RESET); // turn off led
+		}
+	}
+}
+```
+### ButtonDebounced Callback
 In ButtonDebounce, we call TimerCallbackIncEventCounter. That will initiate the timeout time, then reset the timeout on each subsequent call to TimerCallbackIncEventCounter. When there is a pause, (1.5s in this case), it'll timeout and call the callback `EventCallback`. 
 ```
 void ButtonDebounced(void)
@@ -22,7 +46,7 @@ void ButtonDebounced(void)
 	TimerCallbackIncEventCounter(&timerCallback, EventCallback);
 }
 ```
-
+### EventCallback
 In EventCallback, we just retrieve the event count and print it to the console. We then rearm the event count by calling `TimerCallbackStartEventCounter`
 ```
 void EventCallback(void)
