@@ -8,5 +8,41 @@ For this project we will use an NUCLEO-G071RB and count the button presses. Afte
 
 Also, part of the code has a button debounce routine. It will make sure the button has been pressed for at lease 10ms before it increments the event count.
 
+Here we register EventCallback. We then call TimerCallbackStartEventCounter which will arm the TimerCallback.
+```
+ TimerCallbackRegisterOnly(&timerCallback, EventCallback);
+    TimerCallbackStartEventCounter(&timerCallback, EventCallback, 1500);
+```
+
+In ButtonDebounce, we call TimerCallbackIncEventCounter. That will initiate the timeout time, then reset the timeout on each subsequent call to TimerCallbackIncEventCounter. When there is a pause, (1.5s in this case), it'll timeout and call the callback `EventCallback`. 
+```
+void ButtonDebounced(void)
+{
+	LED_On(GPIO_PIN_SET); // turn on led to indicate button has been pressed
+	TimerCallbackIncEventCounter(&timerCallback, EventCallback);
+}
+```
+
+In EventCallback, we just retrieve the event count and print it to the console.
+```
+void EventCallback(void)
+{
+	char str[UART_DMA_QUEUE_DATA_SIZE] = {0};
+	uint32_t eventCount = 0;
+
+	// get event count
+	TimerCallbackGetEventCounter(&timerCallback, EventCallback, &eventCount);
+
+	// print even count captured
+	sprintf(str, "Event Count= %ld", eventCount);
+	UART_DMA_NotifyUser(&uart2_msg, str, strlen(str), true);
+
+	// enable event count again
+	TimerCallbackStartEventCounter(&timerCallback, EventCallback, 1500);
+}
+```
+
+
+
 This is an example of pressing the button n amount of times and waiting for the timeout. Then the FW will print the amount of event/interrupts it counted.  
 <img width="453" height="148" alt="Image" src="https://github.com/user-attachments/assets/b66d43ce-3102-4b3d-92c4-be783e956ef2" /> 
