@@ -11,6 +11,7 @@ Also, part of the code has a button debounce routine. It will make sure the butt
 ### Register `EventCallback`
 Here we register EventCallback. We then call TimerCallbackStartEventCounter which will arm the TimerCallback.
 ```
+// PollingInit.c
  TimerCallbackRegisterOnly(&timerCallback, EventCallback);
  TimerCallbackStartEventCounter(&timerCallback, EventCallback, 1500);
 ```
@@ -18,6 +19,7 @@ Here we register EventCallback. We then call TimerCallbackStartEventCounter whic
 ### Debounce Blue Button
 We start a timercallback to debounce the push button
 ```
+// GPIO_Handler.c
 void GPIO_IRQ_Handler(uint16_t GPIO_Pin)
 {
 	GPIO_PinState pinState;
@@ -40,6 +42,7 @@ void GPIO_IRQ_Handler(uint16_t GPIO_Pin)
 ### ButtonDebounced Callback
 In ButtonDebounce, we call TimerCallbackIncEventCounter. That will initiate the timeout time, then reset the timeout on each subsequent call to TimerCallbackIncEventCounter. When there is a pause, (1.5s in this case), it'll timeout and call the callback `EventCallback`. 
 ```
+//GPIO_Handler.c
 void ButtonDebounced(void)
 {
 	LED_On(GPIO_PIN_SET); // turn on led to indicate button has been pressed
@@ -49,6 +52,7 @@ void ButtonDebounced(void)
 ### EventCallback
 In EventCallback, we just retrieve the event count and print it to the console. We then rearm the event count by calling `TimerCallbackStartEventCounter`
 ```
+// PollingRoutine.c
 void EventCallback(void)
 {
 	char str[UART_DMA_QUEUE_DATA_SIZE] = {0};
