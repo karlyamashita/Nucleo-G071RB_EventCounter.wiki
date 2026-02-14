@@ -1,10 +1,10 @@
 Welcome to the Nucleo-G071RB_EventCounter wiki!
 
-The TimerCallback library has been updated to count events/triggers. 
+Note: You can always get the latest [TimerCallback.c](https://github.com/karlyamashita/common_libraries/blob/master/TimerCallback.c) [TimerCallback.h](https://github.com/karlyamashita/common_libraries/blob/master/TimerCallback.h) driver. 
 
-This project will show you how you can use the TimerCallback library to count events/interrupts like a GPIO EXTI. A callback is called after the first trigger/event and no more trigger/event has occurred after a set amount of time.
+This project will show you how you can use the TimerCallback.c/h driver to count button presses from a mechanical switch using GPIO EXTI. A callback is called after the first trigger and no additional trigger has occurred after a set amount of time.
 
-For this project we will use an NUCLEO-G071RB and count the button presses. After there is a pause for 1.5 seconds with no button presses, the callback is called and prints the event count to the console.
+For this project we will use an NUCLEO-G071RB and count the button presses. After there is a pause for 1.5 seconds with no button presses, the callback is called and prints the button count to the console.
 
 Also, part of the code has a button debounce routine. It will make sure the button has been pressed for at lease 10ms before it increments the event count.
 
