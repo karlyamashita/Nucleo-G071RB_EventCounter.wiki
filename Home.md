@@ -7,9 +7,8 @@ Part of the code has a button debounce routine. It will make sure the button has
 
 > Even though the NUCLEO has an RC filter on the Blue button, this code will sill work even if the button you use on your own custom PCB has no filters. You can adjust the logic for logic high or low button trigger. 
 
-For this project we will use an NUCLEO-G071RB and count the button presses. After there is a pause for 1.5 seconds (user adjustable) with no button presses, the callback is called and prints the button count to the console. The rate of the button presses can be inconsistent as long as they are within 1.5 seconds. 
+For this project we will use an NUCLEO-G071RB and count the button presses. When the button is pressed and debounced, it increments a counter. When the button is released, a 1.5 (user adjustable) second timer is started. After there are no additional button presses after 1.5 seconds, the callback is called and prints the button count to the console. The rate of the button presses can be inconsistent as long as each button press are within 1.5 seconds. 
 
-Also, 
 
 ### Register `EventCallback`
 Here we register EventCallback. We then call TimerCallbackStartEventCounter which will arm the TimerCallback.
