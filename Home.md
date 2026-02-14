@@ -1,12 +1,15 @@
 Welcome to the Nucleo-G071RB_EventCounter wiki!
 
-Note: If you've seen my YouTube video [How to use a Timer Callback to debounce a push button and more!](https://www.youtube.com/watch?v=o0qhmXR5LD0), the TimerCallback back has been updated to include button counting. You can always download the latest [TimerCallback.c](https://github.com/karlyamashita/common_libraries/blob/master/TimerCallback.c) [TimerCallback.h](https://github.com/karlyamashita/common_libraries/blob/master/TimerCallback.h) driver. 
+> Note: If you've seen my YouTube video [How to use a Timer Callback to debounce a push button and more!](https://www.youtube.com/watch?v=o0qhmXR5LD0), the TimerCallback back has been updated to include button counting. You can always download the latest [TimerCallback.c](https://github.com/karlyamashita/common_libraries/blob/master/TimerCallback.c) [TimerCallback.h](https://github.com/karlyamashita/common_libraries/blob/master/TimerCallback.h) driver. 
 
-This project will show you how you can use the TimerCallback.c/h driver to count button presses from a mechanical switch using GPIO EXTI. A callback is called after the first trigger and no additional trigger has occurred after a set amount of time.
+This project will show you how you can use the TimerCallback.c/h driver to count button presses from a mechanical switch using GPIO EXTI. 
+Part of the code has a button debounce routine. It will make sure the button has been pressed for at lease 10ms before it increments the button count.
 
-For this project we will use an NUCLEO-G071RB and count the button presses. After there is a pause for 1.5 seconds with no button presses, the callback is called and prints the button count to the console.
+> Even though the NUCLEO has an RC filter on the Blue button, this code will sill work even if the button you use on your own custom PCB has no filters.
 
-Also, part of the code has a button debounce routine. It will make sure the button has been pressed for at lease 10ms before it increments the event count. Even though the NUCLEO has an RC filter on the Blue button, this code will sill work even if the button you use on your own custom PCB has no filter.
+For this project we will use an NUCLEO-G071RB and count the button presses. After there is a pause for 1.5 seconds (user adjustable) with no button presses, the callback is called and prints the button count to the console.
+
+Also, 
 
 ### Register `EventCallback`
 Here we register EventCallback. We then call TimerCallbackStartEventCounter which will arm the TimerCallback.
