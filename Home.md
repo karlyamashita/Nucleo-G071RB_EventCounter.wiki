@@ -5,9 +5,9 @@ Welcome to the Nucleo-G071RB_EventCounter wiki!
 This project will show you how you can use the TimerCallback.c/h driver to count button presses from a mechanical switch using GPIO EXTI. 
 Part of the code has a button debounce routine. It will make sure the button has been pressed for at lease 10ms before it increments the button count.
 
-> Even though the NUCLEO has an RC filter on the Blue button, this code will sill work even if the button you use on your own custom PCB has no filters.
+> Even though the NUCLEO has an RC filter on the Blue button, this code will sill work even if the button you use on your own custom PCB has no filters. You can adjust the logic for logic high or low button trigger. 
 
-For this project we will use an NUCLEO-G071RB and count the button presses. After there is a pause for 1.5 seconds (user adjustable) with no button presses, the callback is called and prints the button count to the console.
+For this project we will use an NUCLEO-G071RB and count the button presses. After there is a pause for 1.5 seconds (user adjustable) with no button presses, the callback is called and prints the button count to the console. The rate of the button presses can be inconsistent as long as they are within 1.5 seconds. 
 
 Also, 
 
