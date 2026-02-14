@@ -9,6 +9,7 @@ Part of the code has a button debounce routine. It will make sure the button has
 
 For this project we will use an NUCLEO-G071RB and count the button presses. When the button is pressed and debounced, it increments a counter. When the button is released, a 1.5 (user adjustable) second timer is started. After there are no additional button presses after 1.5 seconds, the callback is called and prints the button count to the console. The rate of the button presses can be inconsistent as long as each button press are within 1.5 seconds. 
 
+> You can use the TimerCallback in any uC just as long as you have some Systick or User a Timer peripheral to create a timer interrupt, typically every 1ms.
 
 ### Register `EventCallback`
 Here we register EventCallback. We then call TimerCallbackStartEventCounter with a 1500ms timeout, which will arm the TimerCallback.
