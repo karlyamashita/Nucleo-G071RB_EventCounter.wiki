@@ -1,6 +1,6 @@
 Welcome to the Nucleo-G071RB_EventCounter wiki!
 
-Note: If you've seen my YouTube video [How to use a Timer Callback to debounce a push button and more!](https://www.youtube.com/watch?v=o0qhmXR5LD0), the TimerCallback back has been updated to include button counting. You can always get the latest [TimerCallback.c](https://github.com/karlyamashita/common_libraries/blob/master/TimerCallback.c) [TimerCallback.h](https://github.com/karlyamashita/common_libraries/blob/master/TimerCallback.h) driver. 
+Note: If you've seen my YouTube video [How to use a Timer Callback to debounce a push button and more!](https://www.youtube.com/watch?v=o0qhmXR5LD0), the TimerCallback back has been updated to include button counting. You can always download the latest [TimerCallback.c](https://github.com/karlyamashita/common_libraries/blob/master/TimerCallback.c) [TimerCallback.h](https://github.com/karlyamashita/common_libraries/blob/master/TimerCallback.h) driver. 
 
 This project will show you how you can use the TimerCallback.c/h driver to count button presses from a mechanical switch using GPIO EXTI. A callback is called after the first trigger and no additional trigger has occurred after a set amount of time.
 
