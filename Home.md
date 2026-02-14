@@ -11,7 +11,7 @@ For this project we will use an NUCLEO-G071RB and count the button presses. When
 
 
 ### Register `EventCallback`
-Here we register EventCallback. We then call TimerCallbackStartEventCounter with a 1500ms timeout, which will arm the TimerCallback. The code will look for the first button press to start the 1.5 second timer.
+Here we register EventCallback. We then call TimerCallbackStartEventCounter with a 1500ms timeout, which will arm the TimerCallback.
 ```
 // PollingInit.c
  TimerCallbackRegisterOnly(&timerCallback, EventCallback);
